@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewData["Title"] = "Sistema de Gestión de Carnicería";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-5">
+        <h1 class="display-5">Sistema de Gestión de Carnicería</h1>
+        <p class="lead">
+            Administración y control de las operaciones del negocio.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Clientes -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Clientes</h5>
+                    <p class="card-text">
+                        Registrar, consultar, buscar y administrar
+                        la información de los clientes.
+                    </p>
+                    <a asp-controller="Clientes"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Administrar clientes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empleados -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Empleados</h5>
+                    <p class="card-text">
+                        Gestionar la información y los registros
+                        de los empleados.
+                    </p>
+                    <a asp-controller="Empleados"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Administrar empleados
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proveedores -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Proveedores</h5>
+                    <p class="card-text">
+                        Registrar y administrar los proveedores
+                        de los productos de la carnicería.
+                    </p>
+                    <a asp-controller="Proveedores"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Administrar proveedores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Productos</h5>
+                    <p class="card-text">
+                        Gestionar el catálogo de productos,
+                        precios y existencias del inventario.
+                    </p>
+                    <a asp-controller="Productos"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Administrar productos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facturas -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Facturas</h5>
+                    <p class="card-text">
+                        Registrar ventas, consultar facturas,
+                        gestionar pagos y controlar anulaciones.
+                    </p>
+                    <a asp-controller="Facturas"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        Administrar facturas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

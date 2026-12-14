@@ -1,0 +1,458 @@
+﻿
+@model ModeloCarniceria.Factura
+
+@using ModeloCarniceria
+@using System.Globalization
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Actualizar Factura";
+
+    var productos = ViewBag.Productos as List<Producto> ?? new List<Producto>();
+
+    var catalogo = productos.Select(p => new
+    {
+        id = p.Id,
+        nombre = p.NombreProducto,
+        codigo = p.CodigoProducto,
+        unidad = p.UnidadMedida.ToString(),
+        precio = p.PrecioUnidad,
+        existencia = p.ExistenciaActual
+    });
+
+    var detallesIniciales = Model.Detalles.Select(d =>
+    {
+        var producto = productos.FirstOrDefault(p => p.Id == d.ProductoId);
+
+        return new
+        {
+            productoId = d.ProductoId,
+            nombre = producto?.NombreProducto ?? "Producto no disponible",
+            codigo = producto?.CodigoProducto ?? "",
+            unidad = d.UnidadMedida.ToString(),
+            precio = d.PrecioUnitario,
+            cantidad = d.Cantidad
+        };
+    });
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Actualizar factura</h2>
+
+    <form asp-action="Actualizar" method="post" id="formFactura">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                Información general
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <strong>Número de factura:</strong>
+                    @Model.NumeroFactura
+                </div>
+
+                <div class="mb-3">
+                    <strong>Estado:</strong>
+                    @Model.Estado
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ClienteId" class="form-label">Cliente</label>
+                        <select asp-for="ClienteId"
+                                asp-items="ViewBag.Clientes"
+                                class="form-select">
+                            <option value="">Seleccione un cliente</option>
+                        </select>
+                        <span asp-validation-for="ClienteId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="EmpleadoId" class="form-label">Empleado</label>
+                        <select asp-for="EmpleadoId"
+                                asp-items="ViewBag.Empleados"
+                                class="form-select">
+                            <option value="">Seleccione un empleado</option>
+                        </select>
+                        <span asp-validation-for="EmpleadoId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MetodoPago" class="form-label">Método de pago</label>
+                        <select asp-for="MetodoPago"
+                                asp-items="Html.GetEnumSelectList<MetodoPago>()"
+                                class="form-select">
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PorcentajeDescuento" class="form-label">
+                            Descuento (%)
+                        </label>
+
+                        <input asp-for="PorcentajeDescuento"
+                               type="number"
+                               min="0"
+                               max="25"
+                               step="0.01"
+                               class="form-control"
+                               id="porcentajeDescuento" />
+
+                        <span asp-validation-for="PorcentajeDescuento"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                Productos de la factura
+            </div>
+
+            <div class="card-body">
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Producto</label>
+
+                        <select id="productoSeleccionado" class="form-select">
+                            <option value="">Seleccione un producto</option>
+
+                            @foreach (var producto in productos)
+                            {
+                                <option value="@producto.Id"
+                                        data-nombre="@producto.NombreProducto"
+                                        data-codigo="@producto.CodigoProducto"
+                                        data-unidad="@producto.UnidadMedida"
+                                        data-precio="@producto.PrecioUnidad.ToString(CultureInfo.InvariantCulture)"
+                                        data-existencia="@producto.ExistenciaActual.ToString(CultureInfo.InvariantCulture)">
+                                    @producto.CodigoProducto - @producto.NombreProducto
+                                    (Existencia: @producto.ExistenciaActual)
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Cantidad</label>
+
+                        <input type="number"
+                               id="cantidadProducto"
+                               class="form-control"
+                               min="0.01"
+                               step="0.01"
+                               value="1" />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <button type="button"
+                                id="btnAgregarProducto"
+                                class="btn btn-primary w-100">
+                            Agregar producto
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="mensajeProductos" class="text-danger mb-3"></div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Producto</th>
+                                <th>Unidad</th>
+                                <th>Cantidad</th>
+                                <th>Precio unitario</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaDetalles"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                Resumen de factura
+            </div>
+
+            <div class="card-body">
+
+                <div class="row mb-2">
+                    <div class="col-md-9 text-end">Subtotal:</div>
+                    <div class="col-md-3 text-end" id="subtotal">₡0,00</div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-md-9 text-end">Descuento:</div>
+                    <div class="col-md-3 text-end" id="montoDescuento">₡0,00</div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-md-9 text-end">Base gravable:</div>
+                    <div class="col-md-3 text-end" id="baseGravable">₡0,00</div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-md-9 text-end">IVA (13 %):</div>
+                    <div class="col-md-3 text-end" id="iva">₡0,00</div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-9 text-end">
+                        <strong>Total:</strong>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <strong id="total">₡0,00</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Guardar cambios
+        </button>
+
+        <a asp-action="Consultar" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const catalogo = @Html.Raw(JsonSerializer.Serialize(catalogo));
+        let detalles = @Html.Raw(JsonSerializer.Serialize(detallesIniciales));
+
+        const tablaDetalles = document.getElementById("tablaDetalles");
+        const mensajeProductos = document.getElementById("mensajeProductos");
+        const productoSeleccionado = document.getElementById("productoSeleccionado");
+        const cantidadProducto = document.getElementById("cantidadProducto");
+
+        const formatoMoneda = new Intl.NumberFormat("es-CR", {
+            style: "currency",
+            currency: "CRC"
+        });
+
+        function mostrarMoneda(valor) {
+            return formatoMoneda.format(valor);
+        }
+
+        function mostrarDetalles() {
+
+            tablaDetalles.innerHTML = "";
+
+            if (detalles.length === 0) {
+                tablaDetalles.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No hay productos agregados.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            detalles.forEach((detalle, indice) => {
+
+                const subtotalLinea = detalle.cantidad * detalle.precio;
+
+                const fila = document.createElement("tr");
+
+                fila.innerHTML = `
+                    <td>
+                        ${detalle.codigo} - ${detalle.nombre}
+                        <input type="hidden"
+                               name="Detalles[${indice}].ProductoId"
+                               value="${detalle.productoId}" />
+                    </td>
+
+                    <td>${detalle.unidad}</td>
+
+                    <td>
+                        ${detalle.cantidad}
+                        <input type="hidden"
+                               name="Detalles[${indice}].Cantidad"
+                               value="${detalle.cantidad}" />
+                    </td>
+
+                    <td>${mostrarMoneda(detalle.precio)}</td>
+
+                    <td>${mostrarMoneda(subtotalLinea)}</td>
+
+                    <td>
+                        <button type="button"
+                                class="btn btn-danger btn-sm"
+                                onclick="eliminarDetalle(${indice})">
+                            Quitar
+                        </button>
+                    </td>
+                `;
+
+                tablaDetalles.appendChild(fila);
+            });
+        }
+
+        // Agregar un producto nuevo.
+        document.getElementById("btnAgregarProducto")
+            .addEventListener("click", function () {
+
+                mensajeProductos.textContent = "";
+
+                const opcion = productoSeleccionado.selectedOptions[0];
+
+                if (!productoSeleccionado.value) {
+                    mensajeProductos.textContent =
+                        "Debe seleccionar un producto.";
+                    return;
+                }
+
+                const cantidad = Number(cantidadProducto.value);
+                const productoId = productoSeleccionado.value;
+
+                const producto = catalogo.find(
+                    p => p.id === productoId
+                );
+
+                if (!Number.isFinite(cantidad) || cantidad <= 0) {
+                    mensajeProductos.textContent =
+                        "La cantidad debe ser mayor que cero.";
+                    return;
+                }
+
+                if (detalles.some(d => d.productoId === productoId)) {
+                    mensajeProductos.textContent =
+                        "El producto ya está agregado a la factura.";
+                    return;
+                }
+
+                if (!producto) {
+                    mensajeProductos.textContent =
+                        "El producto seleccionado no está disponible.";
+                    return;
+                }
+
+                detalles.push({
+                    productoId: producto.id,
+                    nombre: producto.nombre,
+                    codigo: producto.codigo,
+                    unidad: producto.unidad,
+                    precio: producto.precio,
+                    cantidad: cantidad
+                });
+
+                productoSeleccionado.value = "";
+                cantidadProducto.value = "1";
+
+                mostrarDetalles();
+                calcularTotales();
+            });
+
+        // Eliminar un detalle.
+        function eliminarDetalle(indice) {
+            detalles.splice(indice, 1);
+            mostrarDetalles();
+            calcularTotales();
+        }
+
+        // Calcular los importes.
+        function calcularTotales() {
+
+            const subtotal = detalles.reduce(
+                (acumulado, detalle) =>
+                    acumulado + detalle.cantidad * detalle.precio,
+                0
+            );
+
+            const porcentaje = Number(
+                document.getElementById("porcentajeDescuento").value
+            ) || 0;
+
+            const montoDescuento = subtotal * porcentaje / 100;
+            const baseGravable = subtotal - montoDescuento;
+            const iva = baseGravable * 0.13;
+            const total = baseGravable + iva;
+
+            document.getElementById("subtotal").textContent =
+                mostrarMoneda(subtotal);
+
+            document.getElementById("montoDescuento").textContent =
+                mostrarMoneda(montoDescuento);
+
+            document.getElementById("baseGravable").textContent =
+                mostrarMoneda(baseGravable);
+
+            document.getElementById("iva").textContent =
+                mostrarMoneda(iva);
+
+            document.getElementById("total").textContent =
+                mostrarMoneda(total);
+        }
+
+        document.getElementById("porcentajeDescuento")
+            .addEventListener("input", calcularTotales);
+
+        document.getElementById("formFactura")
+            .addEventListener("submit", function (evento) {
+
+                if (detalles.length === 0) {
+                    evento.preventDefault();
+
+                    mensajeProductos.textContent =
+                        "La factura debe contener al menos un producto.";
+                    return;
+                }
+
+                const porcentaje = Number(
+                    document.getElementById("porcentajeDescuento").value
+                );
+
+                if (!Number.isFinite(porcentaje) ||
+                    porcentaje < 0 ||
+                    porcentaje > 25) {
+
+                    evento.preventDefault();
+
+                    mensajeProductos.textContent =
+                        "El descuento debe estar entre 0 % y 25 %.";
+                }
+            });
+
+        // Mostrar los detalles existentes al abrir la vista.
+        mostrarDetalles();
+        calcularTotales();
+
+    </script>
+}
+

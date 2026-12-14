@@ -1,0 +1,59 @@
+﻿
+@model ModeloCarniceria.Cliente
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Consultar cliente";
+}
+
+<h1>Consultar cliente</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @* Se muestran los datos del cliente seleccionado. *@
+        <dl class="row">
+            <dt class="col-sm-4">Tipo de identificación</dt>
+            <dd class="col-sm-8">@Model.TipoIdentificacion</dd>
+
+            <dt class="col-sm-4">Número de identificación</dt>
+            <dd class="col-sm-8">@Model.Identificacion</dd>
+
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Primer apellido</dt>
+            <dd class="col-sm-8">@Model.PrimerApellido</dd>
+
+            <dt class="col-sm-4">Segundo apellido</dt>
+            <dd class="col-sm-8">@Model.SegundoApellido</dd>
+
+            <dt class="col-sm-4">Fecha de nacimiento</dt>
+            <dd class="col-sm-8">
+
+                @Model.FechaNacimiento.ToString("dd/MM/yyyy")
+
+            <dt class="col-sm-4">ID del cliente</dt>
+            <dd class="col-sm-8">@Model.Id</dd>
+            </dd>
+        </dl>
+
+        @* Se regresa a la lista de clientes. *@
+        <a asp-controller="Clientes"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Volver a la lista
+        </a>
+
+        @* Se abre el formulario para actualizar al cliente. *@
+        <a asp-controller="Clientes"
+           asp-action="Actualizar"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Actualizar
+        </a>
+
+    </div>
+</div>

@@ -1,0 +1,61 @@
+﻿
+@model ModeloCarniceria.Cliente
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Eliminar cliente";
+}
+
+<h1>Eliminar cliente</h1>
+
+<h4>¿Estás seguro de que deseas eliminar este cliente?</h4>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @* Se muestran los datos del cliente seleccionado. *@
+        <dl class="row">
+            <dt class="col-sm-4">Identificación</dt>
+            <dd class="col-sm-8">@Model.Identificacion</dd>
+
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Primer apellido</dt>
+            <dd class="col-sm-8">@Model.PrimerApellido</dd>
+
+            <dt class="col-sm-4">Segundo apellido</dt>
+            <dd class="col-sm-8">@Model.SegundoApellido</dd>
+
+            <dt class="col-sm-4">Fecha de nacimiento</dt>
+            <dd class="col-sm-8">
+                @Model.FechaNacimiento.ToString("dd/MM/yyyy")
+            </dd>
+        </dl>
+
+        @* Se envía la solicitud para confirmar la eliminación. *@
+        <form asp-controller="Clientes"
+              asp-action="ConfirmarEliminar"
+              method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn btn-danger">
+                Sí, eliminar
+            </button>
+
+            @* Se regresa a la lista sin eliminar al cliente. *@
+            <a asp-controller="Clientes"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>

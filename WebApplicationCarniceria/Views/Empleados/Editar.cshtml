@@ -1,0 +1,283 @@
+﻿@* Modelo de empleado que se va a editar. *@
+@model ModeloCarniceria.Empleado
+
+@{
+    // Título de la página.
+    ViewData["Title"] = "Editar empleado";
+}
+
+<h1>Editar empleado</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @* Formulario para actualizar los datos del empleado. *@
+        <form asp-controller="Empleados"
+              asp-action="Actualizar"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            @* Conserva el identificador del empleado. *@
+            <input type="hidden" asp-for="Id" />
+
+            @* Muestra los errores de validación. *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Tipo de identificación. *@
+            <div class="mb-3">
+                <label asp-for="TipoIdentificacion" class="form-label">
+                    Tipo de identificación
+                </label>
+
+                <select asp-for="TipoIdentificacion" class="form-select" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="Cédula">Cédula nacional</option>
+                    <option value="DIMEX">DIMEX</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                </select>
+
+                <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+            </div>
+
+            @* Número de identificación. *@
+            <div class="mb-3">
+                <label asp-for="Identificacion" class="form-label">
+                    Número de identificación
+                </label>
+
+                <input asp-for="Identificacion" class="form-control" required />
+                <span asp-validation-for="Identificacion" class="text-danger"></span>
+            </div>
+
+            @* Nombre del empleado. *@
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">Nombre</label>
+                <input asp-for="Nombre" class="form-control" required />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            @* Primer apellido del empleado. *@
+            <div class="mb-3">
+                <label asp-for="PrimerApellido" class="form-label">
+                    Primer apellido
+                </label>
+
+                <input asp-for="PrimerApellido" class="form-control" required />
+                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+            </div>
+
+            @* Segundo apellido del empleado. *@
+            <div class="mb-3">
+                <label asp-for="SegundoApellido" class="form-label">
+                    Segundo apellido
+                </label>
+
+                <input asp-for="SegundoApellido" class="form-control" required />
+                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+            </div>
+
+            @* Fecha de nacimiento. *@
+            <div class="mb-3">
+                <label asp-for="FechaNacimiento" class="form-label">
+                    Fecha de nacimiento
+                </label>
+
+                <input asp-for="FechaNacimiento"
+                       type="date"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <h4>Información laboral</h4>
+
+            @* Salario mensual del empleado. *@
+            <div class="mb-3">
+                <label asp-for="SalarioMensual" class="form-label">
+                    Salario mensual
+                </label>
+
+                <input asp-for="SalarioMensual"
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="SalarioMensual" class="text-danger"></span>
+            </div>
+
+            @* Fecha de ingreso a la empresa. *@
+            <div class="mb-3">
+                <label asp-for="FechaIngreso" class="form-label">
+                    Fecha de ingreso
+                </label>
+
+                <input asp-for="FechaIngreso"
+                       type="date"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+            </div>
+
+            @* Área donde trabaja el empleado. *@
+            <div class="mb-3">
+                <label asp-for="AreaTrabajo" class="form-label">
+                    Área de trabajo
+                </label>
+
+                <select asp-for="AreaTrabajo" class="form-select" required>
+                    <option value="">Seleccione un área de trabajo</option>
+                    <option value="Administración">Administración</option>
+                    <option value="Ventas y Caja">Ventas y Caja</option>
+                    <option value="Corte y Preparación">Corte y Preparación</option>
+                    <option value="Bodega e Inventario">Bodega e Inventario</option>
+                    <option value="Distribución">Distribución</option>
+                    <option value="Limpieza">Limpieza</option>
+                </select>
+
+                <span asp-validation-for="AreaTrabajo" class="text-danger"></span>
+            </div>
+
+            @* Puesto disponible según el área seleccionada. *@
+            <div class="mb-3">
+                <label asp-for="Puesto" class="form-label">Puesto</label>
+
+                <select asp-for="Puesto" class="form-select" required>
+                    <option value="">Seleccione un puesto</option>
+                </select>
+
+                <span asp-validation-for="Puesto" class="text-danger"></span>
+            </div>
+
+            @* Tipo de jornada del empleado. *@
+            <div class="mb-3">
+                <label class="form-label">Tipo de jornada</label>
+
+                <div class="form-check">
+                    <input asp-for="TipoJornada"
+                           type="radio"
+                           value="Mañana"
+                           class="form-check-input"
+                           required />
+                    <label class="form-check-label">Mañana</label>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="TipoJornada"
+                           type="radio"
+                           value="Tarde"
+                           class="form-check-input" />
+                    <label class="form-check-label">Tarde</label>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="TipoJornada"
+                           type="radio"
+                           value="Mixto"
+                           class="form-check-input" />
+                    <label class="form-check-label">Mixto</label>
+                </div>
+
+                <span asp-validation-for="TipoJornada" class="text-danger"></span>
+            </div>
+
+            @* Envía los cambios o cancela la edición. *@
+            <button type="submit" class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-controller="Empleados"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Define los puestos disponibles para cada área de trabajo.
+        const puestosPorArea = {
+            "Administración": [
+                "Administrador",
+                "Asistente administrativo"
+            ],
+            "Ventas y Caja": [
+                "Cajero",
+                "Vendedor",
+                "Servicio al cliente"
+            ],
+            "Corte y Preparación": [
+                "Carnicero",
+                "Despostador",
+                "Empacador"
+            ],
+            "Bodega e Inventario": [
+                "Bodeguero",
+                "Auxiliar de inventario"
+            ],
+            "Distribución": [
+                "Conductor",
+                "Ayudante de distribución"
+            ],
+            "Limpieza": [
+                "Personal de limpieza"
+            ]
+        };
+
+        // Obtiene los campos del área y del puesto.
+        const area = document.getElementById("AreaTrabajo");
+        const puesto = document.getElementById("Puesto");
+
+        // Conserva el puesto actual del empleado.
+        const puestoActual = @Html.Raw(
+                    System.Text.Json.JsonSerializer.Serialize(Model.Puesto ?? "")
+            );
+
+        // Carga los puestos correspondientes al área seleccionada.
+        function cargarPuestos(areaSeleccionada, puestoSeleccionado = "") {
+            puesto.innerHTML = "";
+
+            // Agrega la opción inicial.
+            const opcionInicial = document.createElement("option");
+            opcionInicial.value = "";
+            opcionInicial.textContent = "Seleccione un puesto";
+            puesto.appendChild(opcionInicial);
+
+            // Obtiene los puestos del área seleccionada.
+            const puestos = puestosPorArea[areaSeleccionada] || [];
+
+            // Agrega cada puesto al menú desplegable.
+            puestos.forEach(function (nombrePuesto) {
+                const opcion = document.createElement("option");
+                opcion.value = nombrePuesto;
+                opcion.textContent = nombrePuesto;
+
+                // Selecciona el puesto que ya tenía el empleado.
+                if (nombrePuesto === puestoSeleccionado) {
+                    opcion.selected = true;
+                }
+
+                puesto.appendChild(opcion);
+            });
+        }
+
+        // Actualiza los puestos cuando cambia el área.
+        area.addEventListener("change", function () {
+            cargarPuestos(area.value);
+        });
+
+        // Carga el área y el puesto actuales al abrir el formulario.
+        cargarPuestos(area.value, puestoActual);
+    </script>
+}

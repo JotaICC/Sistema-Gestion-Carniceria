@@ -1,0 +1,65 @@
+﻿
+@model ModeloCarniceria.Proveedor
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Eliminar proveedor";
+}
+
+@* Encabezado de la pantalla de confirmación. *@
+<h1>Eliminar proveedor</h1>
+
+@* Advierte al usuario que la operación eliminará el registro. *@
+<div class="alert alert-warning" role="alert">
+    ¿Está seguro de que desea eliminar este proveedor? Esta acción no se puede deshacer.
+</div>
+
+@* Muestra los datos del proveedor que se eliminará. *@
+<dl class="row">
+    <dt class="col-sm-3">Tipo de identificación</dt>
+    <dd class="col-sm-9">@Model.TipoIdentificacion</dd>
+
+    <dt class="col-sm-3">Identificación</dt>
+    <dd class="col-sm-9">@Model.Identificacion</dd>
+
+    <dt class="col-sm-3">Razón social</dt>
+    <dd class="col-sm-9">@Model.RazonSocial</dd>
+
+    <dt class="col-sm-3">Persona de contacto</dt>
+    <dd class="col-sm-9">@Model.NombrePersonaContacto</dd>
+
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@Model.Telefono</dd>
+
+    <dt class="col-sm-3">Correo electrónico</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Tipo de suministro</dt>
+    <dd class="col-sm-9">@Model.TipoSuministro</dd>
+
+    <dt class="col-sm-3">Frecuencia de entrega</dt>
+    <dd class="col-sm-9">@Model.FrecuenciaEntrega</dd>
+</dl>
+
+@* Envía la confirmación al método que elimina el proveedor. *@
+<form asp-controller="Proveedores" asp-action="Eliminar" method="post">
+
+    @* Identifica el registro que se eliminará. *@
+    <input type="hidden" asp-for="Id" />
+
+    @* Protege el envío del formulario. *@
+    @Html.AntiForgeryToken()
+
+    @* Confirma la eliminación del proveedor. *@
+    <button type="submit" class="btn btn-danger">
+        Sí, eliminar
+    </button>
+
+    @* Permite cancelar y regresar a la consulta. *@
+    <a asp-controller="Proveedores"
+       asp-action="Consultar"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

@@ -1,0 +1,120 @@
+﻿
+@model ModeloCarniceria.Cliente
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Registro de clientes";
+}
+
+@* Se muestra el encabezado del formulario. *@
+<h1>Registrar cliente</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @* Se muestran los errores de validación del formulario. *@
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @* Se envían los datos al método Crear del controlador. *@
+        <form asp-controller="Clientes" asp-action="Crear" method="post">
+
+            @* Se selecciona el tipo de identificación. *@
+            <div class="mb-3">
+                <label asp-for="TipoIdentificacion" class="form-label">
+                    Tipo de identificación
+                </label>
+
+                <select asp-for="TipoIdentificacion" class="form-select">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Cédula">Cédula nacional</option>
+                    <option value="DIMEX">DIMEX</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                </select>
+
+                <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+            </div>
+
+            @* Se ingresa el número de identificación. *@
+            <div class="mb-3">
+                <label asp-for="Identificacion" class="form-label">
+                    Número de identificación
+                </label>
+
+                <input asp-for="Identificacion" class="form-control" />
+                <
+<small class="form-text text-muted">
+    Cédula nacional: ejemplo 1-1111-0909, con guiones.
+    
+    <br />
+    DIMEX: exactamente 12 dígitos numéricos, sin guiones.
+    <br />
+    Pasaporte: entre 1 y 50 caracteres alfanuméricos.
+</small>
+
+
+                <span asp-validation-for="Identificacion" class="text-danger"></span>
+            </div>
+
+            @* Se ingresa el nombre del cliente. *@
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">
+                    Nombre
+                </label>
+
+                <input asp-for="Nombre" class="form-control" />
+
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            @* Se ingresa el primer apellido. *@
+            <div class="mb-3">
+                <label asp-for="PrimerApellido" class="form-label">
+                    Primer apellido
+                </label>
+
+                <input asp-for="PrimerApellido" class="form-control" />
+
+                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+            </div>
+
+            @* Se ingresa el segundo apellido, que es opcional. *@
+            <div class="mb-3">
+                <label asp-for="SegundoApellido" class="form-label">
+                    Segundo apellido
+                </label>
+
+                <input asp-for="SegundoApellido" class="form-control" />
+
+                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+            </div>
+
+            @* Se ingresa la fecha de nacimiento. *@
+            <div class="mb-3">
+                <label asp-for="FechaNacimiento" class="form-label">
+                    Fecha de nacimiento
+                </label>
+
+                <input asp-for="FechaNacimiento"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+
+            @* Se envía el formulario para registrar el cliente. *@
+            <button type="submit" class="btn btn-primary">
+                Guardar cliente
+            </button>
+
+            @* Se regresa a la lista de clientes. *@
+            <a asp-controller="Clientes"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
+</div>

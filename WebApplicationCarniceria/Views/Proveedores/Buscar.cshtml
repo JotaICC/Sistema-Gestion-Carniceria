@@ -1,0 +1,113 @@
+﻿
+@model IEnumerable<ModeloCarniceria.Proveedor>
+
+@{
+    ViewData["Title"] = "Buscar proveedores";
+}
+
+<h1>Buscar proveedores</h1>
+
+<hr />
+
+@* Formulario para buscar proveedores. *@
+<form asp-controller="Proveedores"
+      asp-action="Buscar"
+      method="get">
+
+    <div class="mb-3">
+        <label for="termino" class="form-label">
+            Identificación, razón social o persona de contacto
+        </label>
+
+        <input type="text"
+               id="termino"
+               name="termino"
+               value="@ViewBag.Termino"
+               class="form-control"
+               placeholder="Escriba el dato que desea buscar" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Buscar
+    </button>
+
+    <a asp-controller="Proveedores"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Volver al menú
+    </a>
+</form>
+
+<hr />
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Identificación</th>
+                    <th>Razón social</th>
+                    <th>Persona de contacto</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Tipo de suministro</th>
+                    <th>Frecuencia de entrega</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var proveedor in Model)
+                {
+                    <tr>
+                        <td>@proveedor.Identificacion</td>
+                        <td>@proveedor.RazonSocial</td>
+                        <td>@proveedor.NombrePersonaContacto</td>
+                        <td>@proveedor.Telefono</td>
+                        <td>@proveedor.Email</td>
+                        <td>@proveedor.TipoSuministro</td>
+                        <td>@proveedor.FrecuenciaEntrega</td>
+
+                        <td>
+                            <a asp-controller="Proveedores"
+                               asp-action="Consultar"
+                               asp-route-id="@proveedor.Id"
+                               class="btn btn-info btn-sm mb-1">
+                                Consultar
+                            </a>
+
+                            <a asp-controller="Proveedores"
+                               asp-action="Actualizar"
+                               asp-route-id="@proveedor.Id"
+                               class="btn btn-warning btn-sm mb-1">
+                                Actualizar
+                            </a>
+
+                            <a asp-controller="Proveedores"
+                               asp-action="Eliminar"
+                               asp-route-id="@proveedor.Id"
+                               class="btn btn-danger btn-sm mb-1">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else if (!string.IsNullOrWhiteSpace(ViewBag.Termino as string)
+         && ViewBag.Mensaje == null)
+{
+    <div class="alert alert-info">
+        No se encontraron proveedores con ese criterio.
+    </div>
+}

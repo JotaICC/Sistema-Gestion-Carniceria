@@ -1,0 +1,105 @@
+﻿
+@model IEnumerable<ModeloCarniceria.Factura>
+
+@{
+    ViewData["Title"] = "Buscar Facturas";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Buscar facturas</h2>
+
+    <form asp-action="Buscar" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Número de factura o ID del cliente</label>
+
+            <input type="text"
+                   name="termino"
+                   value="@ViewBag.Termino"
+                   class="form-control"
+                   placeholder="Ingrese el número de factura o ID del cliente" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Buscar
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Regresar
+        </a>
+    </form>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="alert alert-info mt-3">
+            @ViewBag.Mensaje
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive mt-4">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Número de factura</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Estado</th>
+                        <th>Subtotal</th>
+                        <th>IVA</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var factura in Model)
+                    {
+                        <tr>
+                            <td>@factura.NumeroFactura</td>
+                            <td>@factura.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@factura.ClienteId</td>
+                            <td>@factura.Estado</td>
+                            <td>@factura.Subtotal.ToString("N2")</td>
+                            <td>@factura.IVA.ToString("N2")</td>
+                            <td>@factura.Total.ToString("N2")</td>
+
+                            <td>
+                                <a asp-action="ConsultarDetalle"
+                                   asp-route-id="@factura.Id"
+                                   class="btn btn-info btn-sm">
+                                    Consultar
+                                </a>
+
+                                @if (factura.Estado != ModeloCarniceria.EstadoFactura.Anulada)
+                                {
+                                    <a asp-action="Actualizar"
+                                       asp-route-id="@factura.Id"
+                                       class="btn btn-warning btn-sm">
+                                        Actualizar
+                                    </a>
+                                }
+
+                                @if (factura.Estado == ModeloCarniceria.EstadoFactura.Pendiente)
+                                {
+                                    <a asp-action="Eliminar"
+                                       asp-route-id="@factura.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

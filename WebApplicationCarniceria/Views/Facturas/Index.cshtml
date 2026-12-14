@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Gestión de Facturas";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mensaje"]
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert" aria-label="Cerrar">
+            </button>
+        </div>
+    }
+
+    <h2 class="mb-4">Gestión de facturas</h2>
+
+    <div class="row g-4">
+
+        <!-- Registrar factura -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Registrar factura</h5>
+
+                    <p class="card-text">
+                        Registrar una nueva factura, seleccionar el cliente,
+                        el empleado y agregar los productos vendidos.
+                    </p>
+
+                    <a asp-action="Crear" class="btn btn-primary">
+                        Registrar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consultar facturas -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Consultar facturas</h5>
+
+                    <p class="card-text">
+                        Consultar el listado de facturas registradas
+                        y revisar sus detalles y estados.
+                    </p>
+
+                    <a asp-action="Consultar" class="btn btn-success">
+                        Consultar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buscar factura -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Buscar factura</h5>
+
+                    <p class="card-text">
+                        Localizar una factura por su número
+                        o por el identificador del cliente.
+                    </p>
+
+                    <a asp-action="Buscar" class="btn btn-info">
+                        Buscar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reporte semanal de ventas -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Reporte semanal de ventas</h5>
+
+                    <p class="card-text">
+                        Consultar las facturas pagadas durante la semana
+                        y visualizar el total de ventas.
+                    </p>
+
+                    <a asp-action="ReporteSemanal" class="btn btn-warning">
+                        Ver reporte
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

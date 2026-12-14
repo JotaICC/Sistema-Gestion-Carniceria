@@ -1,0 +1,106 @@
+﻿
+@* La vista recibe una colección de clientes encontrados. *@
+@model IEnumerable<ModeloCarniceria.Cliente>
+
+@{
+    // Establece el título de la página.
+    ViewData["Title"] = "Buscar clientes";
+}
+
+@* Título principal de la vista. *@
+<h1>Buscar clientes</h1>
+
+@* Formulario para buscar por nombre, apellidos o identificación. *@
+<form asp-controller="Clientes" asp-action="Buscar" method="get">
+
+    <div class="mb-3">
+
+        @* Etiqueta del campo de búsqueda. *@
+        <label for="termino" class="form-label">
+            Nombre, apellido o identificación
+        </label>
+
+        @* Campo donde se escribe el criterio de búsqueda.
+           Conserva el texto anterior mediante ViewBag.Termino. *@
+        <input type="text"
+               id="termino"
+               name="termino"
+               value="@ViewBag.Termino"
+               class="form-control"
+               placeholder="Escribe el dato que deseas buscar" />
+    </div>
+
+    @* Envía el criterio al método Buscar del controlador Clientes. *@
+    <button type="submit" class="btn btn-primary">
+        Buscar
+    </button>
+
+    @* Permite regresar a la lista general de clientes. *@
+    <a asp-controller="Clientes"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Volver a la lista
+    </a>
+
+</form>
+
+<hr />
+
+@* Si el campo está vacío, solicita al usuario escribir un criterio. *@
+@if (string.IsNullOrWhiteSpace(ViewBag.Termino as string))
+{
+    <p>Escribe un nombre, apellido o identificación para buscar.</p>
+}
+
+@* Si no existen coincidencias, muestra un mensaje informativo. *@
+else if (!Model.Any())
+{
+    <p>No se encontraron clientes con ese criterio.</p>
+}
+
+@* Si hay coincidencias, muestra los resultados en una tabla. *@
+else
+{
+    <h4>Resultados de la búsqueda</h4>
+
+    <table class="table">
+
+        @* Encabezados de las columnas. *@
+        <thead>
+            <tr>
+                <th>Identificación</th>
+                <th>Nombre</th>
+                <th>Primer apellido</th>
+                <th>Segundo apellido</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @* Recorre los clientes encontrados y crea una fila para cada uno. *@
+            @foreach (var cliente in Model)
+            {
+                <tr>
+                    @* Presenta los datos principales del cliente. *@
+                    <td>@cliente.Identificacion</td>
+                    <td>@cliente.Nombre</td>
+                    <td>@cliente.PrimerApellido</td>
+                    <td>@cliente.SegundoApellido</td>
+
+                    <td>
+                        
+                        @* Se envía el Id del cliente seleccionado al controlador. *@
+                        <a asp-controller="Clientes"
+                           asp-action="Consultar"
+                           asp-route-id="@cliente.Id"
+                           class="btn btn-info">
+                            Ver detalles
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}

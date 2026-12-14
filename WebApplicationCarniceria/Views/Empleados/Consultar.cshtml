@@ -1,0 +1,105 @@
+﻿
+@* Esta vista recibe un empleado desde el controlador. *@
+@model ModeloCarniceria.Empleado
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Consultar empleado";
+}
+
+<h1>Consultar empleado</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+
+            <dt class="col-sm-4">
+                Identificación
+            </dt>
+            <dd class="col-sm-8">
+                @Model.Identificacion
+            </dd>
+
+            <dt class="col-sm-4">
+                Nombre
+            </dt>
+            <dd class="col-sm-8">
+                @Model.Nombre
+            </dd>
+
+            <dt class="col-sm-4">
+                Primer apellido
+            </dt>
+            <dd class="col-sm-8">
+                @Model.PrimerApellido
+            </dd>
+
+            <dt class="col-sm-4">
+                Segundo apellido
+            </dt>
+            <dd class="col-sm-8">
+                @Model.SegundoApellido
+            </dd>
+
+            <dt class="col-sm-4">
+                Fecha de nacimiento
+            </dt>
+            <dd class="col-sm-8">
+                @Model.FechaNacimiento.ToString("dd/MM/yyyy")
+            </dd>
+
+            <dt class="col-sm-4">
+                Salario mensual
+            </dt>
+            <dd class="col-sm-8">
+                @Model.SalarioMensual.ToString("C2", new System.Globalization.CultureInfo("es-CR"))
+            </dd>
+
+            <dt class="col-sm-4">
+                Fecha de ingreso
+            </dt>
+            <dd class="col-sm-8">
+                @Model.FechaIngreso.ToString("dd/MM/yyyy")
+            </dd>
+
+            <dt class="col-sm-4">
+                Área de trabajo
+            </dt>
+            <dd class="col-sm-8">
+                @Model.AreaTrabajo
+            </dd>
+
+            <dt class="col-sm-4">
+                Puesto
+            </dt>
+            <dd class="col-sm-8">
+                @Model.Puesto
+            </dd>
+
+            <dt class="col-sm-4">
+                Tipo de jornada
+            </dt>
+            <dd class="col-sm-8">
+                @Model.TipoJornada
+            </dd>
+
+        </dl>
+
+        <hr />
+
+        <a asp-controller="Empleados"
+           asp-action="Actualizar"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Actualizar
+        </a>
+
+        <a asp-controller="Empleados"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Volver a la lista
+        </a>
+    </div>
+</div>

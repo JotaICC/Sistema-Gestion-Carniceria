@@ -1,0 +1,222 @@
+﻿@model ModeloCarniceria.Empleado
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Registro de empleados";
+}
+
+<h1>Registrar empleado</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @* Formulario para registrar un empleado. *@
+        <form asp-controller="Empleados"
+              asp-action="Crear"
+              method="post">
+
+            @* Se incluye el token de seguridad del formulario. *@
+            @Html.AntiForgeryToken()
+
+            @* Se muestran los errores generales de validación. *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Se selecciona el tipo de identificación. *@
+            <div class="mb-3">
+                <label asp-for="TipoIdentificacion" class="form-label">
+                    Tipo de identificación
+                </label>
+                <select asp-for="TipoIdentificacion" class="form-select">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Cédula">Cédula nacional</option>
+                    <option value="DIMEX">DIMEX</option>
+                </select>
+                <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+            </div>
+
+            @* Se introduce el número de identificación. *@
+            <div class="mb-3">
+                <label asp-for="Identificacion" class="form-label">
+                    Número de identificación
+                </label>
+                <input asp-for="Identificacion" class="form-control" />
+                <small class="form-text text-muted">
+                    Cédula: formato 1-1234-5678. Ingrese los dos guiones.
+                    DIMEX: exactamente 12 dígitos, sin guiones.
+                </small>
+                <span asp-validation-for="Identificacion" class="text-danger"></span>
+            </div>
+
+            @* Se introduce el nombre del empleado. *@
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">Nombre</label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            @* Se introduce el primer apellido. *@
+            <div class="mb-3">
+                <label asp-for="PrimerApellido" class="form-label">
+                    Primer apellido
+                </label>
+                <input asp-for="PrimerApellido" class="form-control" />
+                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+            </div>
+
+            @* Se introduce el segundo apellido. *@
+            <div class="mb-3">
+                <label asp-for="SegundoApellido" class="form-label">
+                    Segundo apellido
+                </label>
+                <input asp-for="SegundoApellido" class="form-control" />
+                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+            </div>
+
+            @* Se selecciona la fecha de nacimiento. *@
+            <div class="mb-3">
+                <label asp-for="FechaNacimiento" class="form-label">
+                    Fecha de nacimiento
+                </label>
+                <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <h4>Información laboral</h4>
+
+            @* Se introduce el salario mensual. *@
+            <div class="mb-3">
+                <label asp-for="SalarioMensual" class="form-label">
+                    Salario mensual
+                </label>
+                <input asp-for="SalarioMensual"
+                       type="number"
+                       min="0"
+                       max="5000000"
+                       step="0.01"
+                       class="form-control" />
+                <span asp-validation-for="SalarioMensual" class="text-danger"></span>
+            </div>
+
+            @* Se selecciona la fecha de ingreso. *@
+            <div class="mb-3">
+                <label asp-for="FechaIngreso" class="form-label">
+                    Fecha de ingreso
+                </label>
+                <input asp-for="FechaIngreso" type="date" class="form-control" />
+                <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+            </div>
+
+            @* Se selecciona el área de trabajo. *@
+            <div class="mb-3">
+                <label asp-for="AreaTrabajo" class="form-label">
+                    Área de trabajo
+                </label>
+                <select asp-for="AreaTrabajo" class="form-select">
+                    <option value="">Seleccione el área de trabajo</option>
+                    <option value="Administración">Administración</option>
+                    <option value="Ventas y Caja">Ventas y Caja</option>
+                    <option value="Corte y Preparación">Corte y Preparación</option>
+                    <option value="Bodega e Inventario">Bodega e Inventario</option>
+                    <option value="Distribución">Distribución</option>
+                    <option value="Limpieza">Limpieza</option>
+                </select>
+                <span asp-validation-for="AreaTrabajo" class="text-danger"></span>
+            </div>
+
+            @* Se selecciona el puesto correspondiente al área. *@
+            <div class="mb-3">
+                <label asp-for="Puesto" class="form-label">Puesto</label>
+                <select asp-for="Puesto" class="form-select">
+                    <option value="">Seleccione primero un área de trabajo</option>
+                </select>
+                <span asp-validation-for="Puesto" class="text-danger"></span>
+            </div>
+
+            @* Se selecciona el turno mediante botones de opción. *@
+            <div class="mb-3">
+                <label asp-for="TipoJornada" class="form-label">Turno</label>
+
+                <div class="form-check">
+                    <input asp-for="TipoJornada" type="radio"
+                           value="Mañana" class="form-check-input" />
+                    <label class="form-check-label">Mañana</label>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="TipoJornada" type="radio"
+                           value="Tarde" class="form-check-input" />
+                    <label class="form-check-label">Tarde</label>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="TipoJornada" type="radio"
+                           value="Mixto" class="form-check-input" />
+                    <label class="form-check-label">Mixto</label>
+                </div>
+
+                <span asp-validation-for="TipoJornada" class="text-danger"></span>
+            </div>
+
+            @* Se envían los datos para registrar al empleado. *@
+            <button type="submit" class="btn btn-primary">
+                Guardar empleado
+            </button>
+
+            @* Se regresa a la lista sin registrar al empleado. *@
+            <a asp-controller="Empleados"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+@* Se definen los puestos disponibles para cada área. *@
+<script>
+    const puestosPorArea = {
+        "Administración": ["Administrador", "Asistente administrativo"],
+        "Ventas y Caja": ["Cajero", "Vendedor", "Servicio al cliente"],
+        "Corte y Preparación": ["Carnicero", "Despostador", "Empacador"],
+        "Bodega e Inventario": ["Bodeguero", "Auxiliar de inventario"],
+        "Distribución": ["Conductor", "Ayudante de distribución"],
+        "Limpieza": ["Personal de limpieza"]
+    };
+
+    // Se obtienen los controles del área y el puesto.
+    const area = document.getElementById("AreaTrabajo");
+    const puesto = document.getElementById("Puesto");
+
+    // Se cargan los puestos correspondientes al área seleccionada.
+    function cargarPuestos(areaSeleccionada) {
+        puesto.innerHTML = "";
+
+        // Se agrega la opción inicial del selector.
+        const opcionInicial = document.createElement("option");
+        opcionInicial.value = "";
+        opcionInicial.textContent = "Seleccione un puesto";
+        puesto.appendChild(opcionInicial);
+
+        // Se obtiene la lista de puestos del área.
+        const puestos = puestosPorArea[areaSeleccionada] || [];
+
+        // Se agregan las opciones disponibles al selector.
+        puestos.forEach(function (nombrePuesto) {
+            const opcion = document.createElement("option");
+            opcion.value = nombrePuesto;
+            opcion.textContent = nombrePuesto;
+            puesto.appendChild(opcion);
+        });
+    }
+
+    // Se actualizan los puestos cuando cambia el área.
+    area.addEventListener("change", function () {
+        cargarPuestos(area.value);
+    });
+
+    // Se inicializa la lista de puestos.
+    cargarPuestos(area.value);
+</script>

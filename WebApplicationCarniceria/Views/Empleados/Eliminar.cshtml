@@ -1,0 +1,59 @@
+﻿
+@* Recibe el empleado que se desea eliminar. *@
+@model ModeloCarniceria.Empleado
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Eliminar empleado";
+}
+
+<h1>Eliminar empleado</h1>
+
+<hr />
+
+@* Solicita confirmación antes de eliminar el registro. *@
+<div class="alert alert-warning">
+    ¿seguro de que desea eliminar a este empleado?
+</div>
+
+@* Presenta los datos para identificar el registro seleccionado. *@
+<dl class="row">
+    <dt class="col-sm-3">Identificación</dt>
+    <dd class="col-sm-9">@Model.Identificacion</dd>
+
+    <dt class="col-sm-3">Nombre completo</dt>
+    <dd class="col-sm-9">
+        @Model.Nombre @Model.PrimerApellido @Model.SegundoApellido
+    </dd>
+
+    <dt class="col-sm-3">Puesto</dt>
+    <dd class="col-sm-9">@Model.Puesto</dd>
+
+    <dt class="col-sm-3">Área de trabajo</dt>
+    <dd class="col-sm-9">@Model.AreaTrabajo</dd>
+
+    <dt class="col-sm-3">Salario mensual</dt>
+    <dd class="col-sm-9">@Model.SalarioMensual.ToString("N2")</dd>
+</dl>
+
+@* Envía el identificador al controlador para confirmar la eliminación. *@
+
+<form asp-controller="Empleados"
+      asp-action="EliminarConfirmado"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Sí, eliminar
+    </button>
+
+    <a asp-controller="Empleados"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+

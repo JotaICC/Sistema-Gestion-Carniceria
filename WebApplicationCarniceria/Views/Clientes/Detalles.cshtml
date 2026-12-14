@@ -1,0 +1,58 @@
+﻿
+@model ModeloCarniceria.Cliente
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Detalles del cliente";
+}
+
+<h1>Detalles del cliente</h1>
+
+<hr />
+
+@* Se muestra la información del cliente seleccionado. *@
+<dl class="row">
+
+    @* Se muestra el identificador generado automáticamente. *@
+    <dt class="col-sm-4">ID del cliente</dt>
+    <dd class="col-sm-8">@Model.Id</dd>
+
+    @* Se muestra el tipo y número de identificación. *@
+    <dt class="col-sm-4">Tipo de identificación</dt>
+    <dd class="col-sm-8">@Model.TipoIdentificacion</dd>
+
+    <dt class="col-sm-4">Número de identificación</dt>
+    <dd class="col-sm-8">@Model.Identificacion</dd>
+
+    @* Se muestran el nombre y los apellidos. *@
+    <dt class="col-sm-4">Nombre</dt>
+    <dd class="col-sm-8">@Model.Nombre</dd>
+
+    <dt class="col-sm-4">Primer apellido</dt>
+    <dd class="col-sm-8">@Model.PrimerApellido</dd>
+
+    <dt class="col-sm-4">Segundo apellido</dt>
+    <dd class="col-sm-8">@Model.SegundoApellido</dd>
+
+    @* Se muestra la fecha de nacimiento en formato día/mes/año. *@
+    <dt class="col-sm-4">Fecha de nacimiento</dt>
+    <dd class="col-sm-8">
+        @Model.FechaNacimiento.ToString("dd/MM/yyyy")
+    </dd>
+
+</dl>
+
+@* Se regresa a la lista de clientes. *@
+<a asp-controller="Clientes"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Volver a la lista
+</a>
+
+@* Se accede a la edición del cliente seleccionado. *@
+<a asp-controller="Clientes"
+   asp-action="Editar"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+    Editar cliente
+</a>

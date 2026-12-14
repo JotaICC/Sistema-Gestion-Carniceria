@@ -1,0 +1,119 @@
+﻿
+@model IEnumerable<ModeloCarniceria.Factura>
+
+@{
+    ViewData["Title"] = "Consultar Facturas";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Facturas registradas</h2>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Número</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Estado</th>
+                    <th>Subtotal</th>
+                    <th>Descuento</th>
+                    <th>IVA</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var factura in Model)
+                    {
+                        <tr>
+                            <td>@factura.NumeroFactura</td>
+                            <td>@factura.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@factura.ClienteId</td>
+                            <td>@factura.Estado</td>
+                            <td>@factura.Subtotal.ToString("N2")</td>
+                            <td>@factura.MontoDescuento.ToString("N2")</td>
+                            <td>@factura.IVA.ToString("N2")</td>
+                            <td>@factura.Total.ToString("N2")</td>
+
+                            <td>
+                                <a asp-action="ConsultarDetalle"
+                                   asp-route-id="@factura.Id"
+                                   class="btn btn-info btn-sm">
+                                    Consultar
+                                </a>
+
+                                @if (factura.Estado != ModeloCarniceria.EstadoFactura.Anulada)
+                                {
+                                    <a asp-action="Actualizar"
+                                       asp-route-id="@factura.Id"
+                                       class="btn btn-warning btn-sm">
+                                        Actualizar
+                                    </a>
+                                }
+
+                                @if (factura.Estado == ModeloCarniceria.EstadoFactura.Pendiente)
+                                {
+                                    <form asp-action="Pagar"
+                                          asp-route-id="@factura.Id"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirm('¿Confirma el pago? Se descontarán los productos del inventario.');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            Pagar
+                                        </button>
+                                    </form>
+
+                                    <a asp-action="Eliminar"
+                                       asp-route-id="@factura.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </a>
+                                }
+
+                                @if (factura.Estado == ModeloCarniceria.EstadoFactura.Pagada)
+                                {
+                                    <form asp-action="Anular"
+                                          asp-route-id="@factura.Id"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirm('¿Confirma la anulación? Se devolverán los productos al inventario.');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Anular
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center">
+                            No hay facturas registradas.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Regresar
+    </a>
+
+</div>

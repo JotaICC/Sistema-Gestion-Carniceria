@@ -1,0 +1,102 @@
+﻿
+@model ModeloCarniceria.Cliente
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Actualizar cliente";
+}
+
+<h1>Actualizar cliente</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-controller="Clientes" asp-action="Actualizar" method="post">
+
+            @* Se conserva el identificador del cliente. *@
+            <input type="hidden" asp-for="Id" />
+
+            @* Se selecciona el tipo de identificación. *@
+            <div class="mb-3">
+                <label asp-for="TipoIdentificacion" class="form-label">
+                    Tipo de identificación
+                </label>
+                <select asp-for="TipoIdentificacion" class="form-select">
+                    <option value="Cédula">Cédula nacional</option>
+                    <option value="DIMEX">DIMEX</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                </select>
+                <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+            </div>
+
+            
+            @* Se introduce el número de identificación. *@
+            <div class="mb-3">
+                <label asp-for="Identificacion" class="form-label">
+                    Número de identificación
+                </label>
+
+                <input asp-for="Identificacion" class="form-control" />
+
+                <small class="form-text text-muted">
+                    Cédula nacional: formato x-xxxx-xxxx. Ingrese los dos guiones.
+                </small>
+
+                <span asp-validation-for="Identificacion" class="text-danger"></span>
+            </div>
+
+
+            @* Se introduce el nombre del cliente. *@
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">
+                    Nombre
+                </label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            @* Se introduce el primer apellido. *@
+            <div class="mb-3">
+                <label asp-for="PrimerApellido" class="form-label">
+                    Primer apellido
+                </label>
+                <input asp-for="PrimerApellido" class="form-control" />
+                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+            </div>
+
+            @* Se introduce el segundo apellido. *@
+            <div class="mb-3">
+                <label asp-for="SegundoApellido" class="form-label">
+                    Segundo apellido
+                </label>
+                <input asp-for="SegundoApellido" class="form-control" />
+                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+            </div>
+
+            @* Se introduce la fecha de nacimiento. *@
+            <div class="mb-3">
+                <label asp-for="FechaNacimiento" class="form-label">
+                    Fecha de nacimiento
+                </label>
+                <input asp-for="FechaNacimiento"
+                       type="date"
+                       class="form-control" />
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+
+            @* Se guardan los cambios realizados. *@
+            <button type="submit" class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            @* Se regresa a la lista sin guardar cambios. *@
+            <a asp-controller="Clientes"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
+</div>

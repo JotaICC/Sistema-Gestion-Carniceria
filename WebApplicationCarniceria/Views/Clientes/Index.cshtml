@@ -1,0 +1,89 @@
+﻿
+@model IEnumerable<ModeloCarniceria.Cliente>
+
+@{
+    // Se define el título de la página.
+    ViewData["Title"] = "Lista de clientes";
+}
+
+<h1>Lista de clientes</h1>
+
+@* Enlace para registrar un cliente nuevo. *@
+<p>
+    <a asp-controller="Clientes"
+       asp-action="Crear"
+       class="btn btn-primary">
+        Registrar cliente
+    </a>
+</p>
+
+@* Enlace para buscar clientes registrados. *@
+<p>
+    <a asp-controller="Clientes"
+       asp-action="Buscar"
+       class="btn btn-info">
+        Buscar clientes
+    </a>
+</p>
+
+@* Se comprueba si existen clientes registrados. *@
+@if (!Model.Any())
+{
+    <p>No hay clientes registrados.</p>
+}
+else
+{
+    @* Se muestra la información de los clientes en una tabla. *@
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Identificación</th>
+                <th>Nombre</th>
+                <th>Primer apellido</th>
+                <th>Segundo apellido</th>
+                <th>Fecha de nacimiento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* Se recorre la lista para mostrar cada cliente. *@
+            @foreach (var cliente in Model)
+            {
+                <tr>
+                    <td>@cliente.Identificacion</td>
+                    <td>@cliente.Nombre</td>
+                    <td>@cliente.PrimerApellido</td>
+                    <td>@cliente.SegundoApellido</td>
+                    <td>@cliente.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+
+                    <td>
+                        @* Enlace para consultar los datos del cliente. *@
+                        <a asp-controller="Clientes"
+                           asp-action="Consultar"
+                           asp-route-id="@cliente.Id"
+                           class="btn btn-info">
+                            Consultar
+                        </a>
+
+                        @* Enlace para actualizar los datos del cliente. *@
+                        <a asp-controller="Clientes"
+                           asp-action="Actualizar"
+                           asp-route-id="@cliente.Id"
+                           class="btn btn-warning">
+                            Actualizar
+                        </a>
+
+                        @* Enlace para eliminar el cliente. *@
+                        <a asp-controller="Clientes"
+                           asp-action="Eliminar"
+                           asp-route-id="@cliente.Id"
+                           class="btn btn-danger">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

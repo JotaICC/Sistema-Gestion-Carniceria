@@ -1,0 +1,42 @@
+﻿
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Gestión de productos";
+}
+
+@* Encabezado principal del módulo de inventario. *@
+<h1>Gestión de productos</h1>
+
+@* Muestra el mensaje de confirmación si existe uno pendiente. *@
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success" role="alert">
+        @mensaje
+    </div>
+}
+
+<hr />
+
+@* Presenta las opciones disponibles para gestionar productos. *@
+<p>
+    @* Abre el formulario para registrar un producto nuevo. *@
+    <a asp-controller="Productos"
+       asp-action="Crear"
+       class="btn btn-primary">
+        Registrar producto
+    </a>
+
+    @* Abre la consulta de todos los productos registrados. *@
+    <a asp-controller="Productos"
+       asp-action="Consultar"
+       class="btn btn-info">
+        Consultar productos
+    </a>
+
+    @* Abre la búsqueda de productos registrados. *@
+    <a asp-controller="Productos"
+       asp-action="Buscar"
+       class="btn btn-success">
+        Buscar producto
+    </a>
+</p>

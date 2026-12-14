@@ -1,0 +1,97 @@
+﻿
+@* Esta vista recibe la colección de proveedores desde el controlador. *@
+@model IEnumerable<ModeloCarniceria.Proveedor>
+
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Lista de proveedores";
+}
+
+<h1>Proveedores registrados</h1>
+
+<hr />
+
+<p>
+    <a asp-controller="Proveedores"
+       asp-action="Crear"
+       class="btn btn-primary">
+        Registrar proveedor
+    </a>
+
+    <a asp-controller="Proveedores"
+       asp-action="Buscar"
+       class="btn btn-success">
+        Buscar proveedor
+    </a>
+
+    <a asp-controller="Proveedores"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Volver al menú
+    </a>
+</p>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">
+        No hay proveedores registrados.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Identificación</th>
+                    <th>Razón social</th>
+                    <th>Persona de contacto</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Tipo de suministro</th>
+                    <th>Frecuencia de entrega</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var proveedor in Model)
+                {
+                    <tr>
+                        <td>@proveedor.Identificacion</td>
+                        <td>@proveedor.RazonSocial</td>
+                        <td>@proveedor.NombrePersonaContacto</td>
+                        <td>@proveedor.Telefono</td>
+                        <td>@proveedor.Email</td>
+                        <td>@proveedor.TipoSuministro</td>
+                        <td>@proveedor.FrecuenciaEntrega</td>
+
+                        <td>
+                            <a asp-controller="Proveedores"
+                               asp-action="Consultar"
+                               asp-route-id="@proveedor.Id"
+                               class="btn btn-info btn-sm mb-1">
+                                Consultar
+                            </a>
+
+                            <a asp-controller="Proveedores"
+                               asp-action="Actualizar"
+                               asp-route-id="@proveedor.Id"
+                               class="btn btn-warning btn-sm mb-1">
+                                Actualizar
+                            </a>
+
+                            <a asp-controller="Proveedores"
+                               asp-action="Eliminar"
+                               asp-route-id="@proveedor.Id"
+                               class="btn btn-danger btn-sm mb-1">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

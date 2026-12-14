@@ -1,0 +1,147 @@
+﻿@* Indica que el formulario utiliza un objeto Producto. *@
+@model ModeloCarniceria.Producto
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Actualizar producto";
+}
+
+<h1>Actualizar producto</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @* Envía los datos modificados a la acción Actualizar. *@
+        <form asp-controller="Productos"
+              asp-action="Actualizar"
+              method="post">
+
+            @* Incluye el token de seguridad del formulario. *@
+            @Html.AntiForgeryToken()
+
+            @* Conserva el identificador del producto que se modifica. *@
+            <input type="hidden" asp-for="Id" />
+
+            @* Muestra los errores generales de validación del formulario. *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Permite modificar el código del producto. *@
+            <div class="mb-3">
+                <label asp-for="CodigoProducto" class="form-label">
+                    Código del producto
+                </label>
+                <input asp-for="CodigoProducto" class="form-control" />
+                <span asp-validation-for="CodigoProducto" class="text-danger"></span>
+            </div>
+
+            @* Permite modificar el nombre del producto. *@
+            <div class="mb-3">
+                <label asp-for="NombreProducto" class="form-label">
+                    Nombre del producto
+                </label>
+                <input asp-for="NombreProducto" class="form-control" />
+                <span asp-validation-for="NombreProducto" class="text-danger"></span>
+            </div>
+
+            @* Permite seleccionar la categoría del producto. *@
+            <div class="mb-3">
+                <label asp-for="CategoriaProducto" class="form-label">
+                    Categoría
+                </label>
+                <select asp-for="CategoriaProducto"
+                        asp-items="Html.GetEnumSelectList<ModeloCarniceria.CategoriaProducto>()"
+                        class="form-select">
+                    <option value="">Seleccione una categoría</option>
+                </select>
+                <span asp-validation-for="CategoriaProducto" class="text-danger"></span>
+            </div>
+
+            @* Permite seleccionar la unidad de medida. *@
+            <div class="mb-3">
+                <label asp-for="UnidadMedida" class="form-label">
+                    Unidad de medida
+                </label>
+                <select asp-for="UnidadMedida"
+                        asp-items="Html.GetEnumSelectList<ModeloCarniceria.UnidadMedida>()"
+                        class="form-select">
+                    <option value="">Seleccione una unidad</option>
+                </select>
+                <span asp-validation-for="UnidadMedida" class="text-danger"></span>
+            </div>
+
+            @* Permite seleccionar o cambiar el proveedor principal. *@
+            <div class="mb-3">
+                <label asp-for="ProveedorId" class="form-label">
+                    Proveedor principal
+                </label>
+                <select asp-for="ProveedorId"
+                        asp-items="ViewBag.Proveedores"
+                        class="form-select">
+                    <option value="">Seleccione un proveedor</option>
+                </select>
+                <span asp-validation-for="ProveedorId" class="text-danger"></span>
+            </div>
+
+            @* Permite modificar el precio por unidad. *@
+            <div class="mb-3">
+                <label asp-for="PrecioUnidad" class="form-label">
+                    Precio por unidad
+                </label>
+                <input asp-for="PrecioUnidad"
+                       type="number"
+                       min="0.01"
+                       max="100000000"
+                       step="0.01"
+                       class="form-control" />
+                <span asp-validation-for="PrecioUnidad" class="text-danger"></span>
+            </div>
+
+            @* Permite modificar la existencia actual. *@
+            <div class="mb-3">
+                <label asp-for="ExistenciaActual" class="form-label">
+                    Existencia actual
+                </label>
+                <input asp-for="ExistenciaActual"
+                       type="number"
+                       min="0"
+                       max="1000000"
+                       step="0.01"
+                       class="form-control" />
+                <span asp-validation-for="ExistenciaActual" class="text-danger"></span>
+            </div>
+
+            @* Permite modificar la existencia mínima. *@
+            <div class="mb-3">
+                <label asp-for="ExistenciaMinima" class="form-label">
+                    Existencia mínima
+                </label>
+                <input asp-for="ExistenciaMinima"
+                       type="number"
+                       min="0"
+                       max="1000000"
+                       step="0.01"
+                       class="form-control" />
+                <span asp-validation-for="ExistenciaMinima" class="text-danger"></span>
+            </div>
+
+            @* Guarda los cambios realizados al producto. *@
+            <button type="submit" class="btn btn-primary">
+                Actualizar producto
+            </button>
+
+            @* Regresa a la lista sin guardar los cambios. *@
+            <a asp-controller="Productos"
+               asp-action="Consultar"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@* Carga los scripts de validación del lado del cliente. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

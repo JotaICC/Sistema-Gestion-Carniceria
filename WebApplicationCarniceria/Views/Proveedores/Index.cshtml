@@ -1,0 +1,38 @@
+﻿
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Gestión de proveedores";
+}
+
+<h1>Gestión de proveedores</h1>
+
+@* Muestra mensajes de confirmación después de las operaciones. *@
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success" role="alert">
+        @mensaje
+    </div>
+}
+
+<hr />
+
+@* Presenta las opciones para administrar proveedores. *@
+<p>
+    <a asp-controller="Proveedores"
+       asp-action="Crear"
+       class="btn btn-primary">
+        Registrar proveedor
+    </a>
+
+    <a asp-controller="Proveedores"
+       asp-action="ConsultarLista"
+       class="btn btn-info">
+        Consultar proveedores
+    </a>
+
+    <a asp-controller="Proveedores"
+       asp-action="Buscar"
+       class="btn btn-success">
+        Buscar proveedor
+    </a>
+</p>

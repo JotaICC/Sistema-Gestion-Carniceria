@@ -1,0 +1,141 @@
+﻿
+@* Indica que el formulario utiliza un objeto de tipo Proveedor. *@
+@model ModeloCarniceria.Proveedor
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Actualizar proveedor";
+}
+
+@* Encabezado del formulario. *@
+<h1>Actualizar proveedor</h1>
+
+<hr />
+
+@* Envía los datos modificados al método Actualizar del controlador. *@
+<form asp-controller="Proveedores" asp-action="Actualizar" method="post">
+
+    @* Incluye el token de seguridad del formulario. *@
+    @Html.AntiForgeryToken()
+
+    @* Conserva el identificador del proveedor que se está modificando. *@
+    <input type="hidden" asp-for="Id" />
+
+    @* Muestra los errores generales de validación. *@
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @* Permite seleccionar el tipo de identificación. *@
+    <div class="mb-3">
+        <label asp-for="TipoIdentificacion" class="form-label">
+            Tipo de identificación
+        </label>
+        <select asp-for="TipoIdentificacion" class="form-select">
+            <option value="">Seleccione una opción</option>
+            <option value="Cédula nacional">Cédula nacional</option>
+            <option value="Cédula jurídica">Cédula jurídica</option>
+            <option value="DIMEX">DIMEX</option>
+        </select>
+        <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+    </div>
+
+    
+@* Permite modificar el número de identificación. *@
+<div class="mb-3">
+    <label asp-for="Identificacion" class="form-label">
+        Identificación
+    </label>
+    <input asp-for="Identificacion" class="form-control" />
+    <span asp-validation-for="Identificacion" class="text-danger"></span>
+
+    @* Muestra los formatos permitidos para cada tipo de identificación. *@
+    <small class="form-text text-muted">
+        Cédula nacional: formato 1-1234-5678, con guiones.
+        <br />
+        Cédula jurídica: formato 3-123-123456, con guiones.
+        <br />
+        DIMEX: exactamente 12 dígitos numéricos, sin guiones.
+    </small>
+</div>
+
+
+    @* Permite modificar la razón social o nombre comercial. *@
+    <div class="mb-3">
+        <label asp-for="RazonSocial" class="form-label">
+            Razón social o nombre comercial
+        </label>
+        <input asp-for="RazonSocial" class="form-control" />
+        <span asp-validation-for="RazonSocial" class="text-danger"></span>
+    </div>
+
+    @* Permite modificar el nombre de la persona de contacto. *@
+    <div class="mb-3">
+        <label asp-for="NombrePersonaContacto" class="form-label">
+            Nombre de la persona de contacto
+        </label>
+        <input asp-for="NombrePersonaContacto" class="form-control" />
+        <span asp-validation-for="NombrePersonaContacto" class="text-danger"></span>
+    </div>
+
+    @* Permite modificar el teléfono de ocho dígitos. *@
+    <div class="mb-3">
+        <label asp-for="Telefono" class="form-label">Teléfono</label>
+        <input asp-for="Telefono"
+               type="tel"
+               maxlength="8"
+               inputmode="numeric"
+               class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    @* Permite modificar el correo electrónico. *@
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">
+            Correo electrónico
+        </label>
+        <input asp-for="Email" type="email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    @* Permite seleccionar el tipo de suministro. *@
+    <div class="mb-3">
+        <label asp-for="TipoSuministro" class="form-label">
+            Tipo de suministro
+        </label>
+        <select asp-for="TipoSuministro"
+                asp-items="Html.GetEnumSelectList<ModeloCarniceria.TipoSuministro>()"
+                class="form-select">
+            <option value="">Seleccione un tipo de suministro</option>
+        </select>
+        <span asp-validation-for="TipoSuministro" class="text-danger"></span>
+    </div>
+
+    @* Permite seleccionar la frecuencia de entrega. *@
+    <div class="mb-3">
+        <label asp-for="FrecuenciaEntrega" class="form-label">
+            Frecuencia de entrega
+        </label>
+        <select asp-for="FrecuenciaEntrega"
+                asp-items="Html.GetEnumSelectList<ModeloCarniceria.FrecuenciaEntrega>()"
+                class="form-select">
+            <option value="">Seleccione la frecuencia</option>
+        </select>
+        <span asp-validation-for="FrecuenciaEntrega" class="text-danger"></span>
+    </div>
+
+    @* Envía los cambios para validar y actualizar el proveedor. *@
+    <button type="submit" class="btn btn-primary">
+        Guardar cambios
+    </button>
+
+    @* Cancela la edición y regresa a la lista de proveedores. *@
+    <a asp-controller="Proveedores"
+       asp-action="Consultar"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+@* Carga los scripts de validación del lado del cliente. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

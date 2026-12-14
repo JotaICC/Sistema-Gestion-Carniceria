@@ -1,0 +1,138 @@
+﻿
+@* Indica que el formulario utiliza un objeto de tipo Proveedor. *@
+@model ModeloCarniceria.Proveedor
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Registrar proveedor";
+}
+
+@* Encabezado del formulario. *@
+<h1>Registrar proveedor</h1>
+
+<hr />
+
+@* Formulario para registrar un proveedor. *@
+<form asp-controller="Proveedores" asp-action="Crear" method="post">
+
+    @* Incluye el token de seguridad del formulario. *@
+    @Html.AntiForgeryToken()
+
+    @* Muestra los errores generales de validación. *@
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @* Permite seleccionar el tipo de identificación. *@
+    <div class="mb-3">
+        <label asp-for="TipoIdentificacion" class="form-label">
+            Tipo de identificación
+        </label>
+        <select asp-for="TipoIdentificacion" class="form-select">
+            <option value="">Seleccione una opción</option>
+            <option value="Cédula nacional">Cédula nacional</option>
+            <option value="Cédula jurídica">Cédula jurídica</option>
+            <option value="DIMEX">DIMEX</option>
+        </select>
+        <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+    </div>
+
+    @* Solicita la identificación y muestra el formato requerido. *@
+    <div class="mb-3">
+        <label asp-for="Identificacion" class="form-label">
+            Identificación
+        </label>
+        <input asp-for="Identificacion" class="form-control" />
+
+        @* Explica el formato correspondiente a cada tipo de identificación. *@
+        <small class="form-text text-muted">
+            Cédula nacional: formato 1-1234-5678. Ingrese los dos guiones.
+            <br />
+            Cédula jurídica: formato 3-111-123456. Ingrese los dos guiones.
+            <br />
+            DIMEX: exactamente 12 dígitos numéricos, sin guiones.
+        </small>
+
+        @* Muestra los errores de validación de la identificación. *@
+        <span asp-validation-for="Identificacion" class="text-danger"></span>
+    </div>
+
+    @* Solicita la razón social o el nombre comercial. *@
+    <div class="mb-3">
+        <label asp-for="RazonSocial" class="form-label">
+            Razón social o nombre comercial
+        </label>
+        <input asp-for="RazonSocial" class="form-control" />
+        <span asp-validation-for="RazonSocial" class="text-danger"></span>
+    </div>
+
+    @* Solicita el nombre de la persona de contacto. *@
+    <div class="mb-3">
+        <label asp-for="NombrePersonaContacto" class="form-label">
+            Nombre de la persona de contacto
+        </label>
+        <input asp-for="NombrePersonaContacto" class="form-control" />
+        <span asp-validation-for="NombrePersonaContacto" class="text-danger"></span>
+    </div>
+
+    @* Solicita el teléfono de contacto de ocho dígitos. *@
+    <div class="mb-3">
+        <label asp-for="Telefono" class="form-label">Teléfono</label>
+        <input asp-for="Telefono"
+               type="tel"
+               maxlength="8"
+               inputmode="numeric"
+               class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    @* Solicita el correo electrónico del proveedor. *@
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">
+            Correo electrónico
+        </label>
+        <input asp-for="Email" type="email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    @* Permite seleccionar el tipo de suministro definido en el enumerado. *@
+    <div class="mb-3">
+        <label asp-for="TipoSuministro" class="form-label">
+            Tipo de suministro
+        </label>
+        <select asp-for="TipoSuministro"
+                asp-items="Html.GetEnumSelectList<ModeloCarniceria.TipoSuministro>()"
+                class="form-select">
+            <option value="">Seleccione un tipo de suministro</option>
+        </select>
+        <span asp-validation-for="TipoSuministro" class="text-danger"></span>
+    </div>
+
+    @* Permite seleccionar la frecuencia de entrega definida en el enumerado. *@
+    <div class="mb-3">
+        <label asp-for="FrecuenciaEntrega" class="form-label">
+            Frecuencia de entrega
+        </label>
+        <select asp-for="FrecuenciaEntrega"
+                asp-items="Html.GetEnumSelectList<ModeloCarniceria.FrecuenciaEntrega>()"
+                class="form-select">
+            <option value="">Seleccione la frecuencia</option>
+        </select>
+        <span asp-validation-for="FrecuenciaEntrega" class="text-danger"></span>
+    </div>
+
+    @* Envía los datos al controlador para validar y registrar el proveedor. *@
+    <button type="submit" class="btn btn-primary">
+        Registrar proveedor
+    </button>
+
+    @* Regresa al menú principal sin registrar el proveedor. *@
+    <a asp-controller="Proveedores"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Volver
+    </a>
+</form>
+
+@* Carga los scripts para las validaciones del lado del cliente. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,73 @@
+﻿@* Indica que la vista recibe un producto del modelo. *@
+@model ModeloCarniceria.Producto
+
+@{
+    // Define el título de la página.
+    ViewData["Title"] = "Eliminar producto";
+}
+
+@* Encabezado principal de la página. *@
+<h1>Eliminar producto</h1>
+
+@* Advierte al usuario antes de eliminar el producto. *@
+<div class="alert alert-warning" role="alert">
+    ¿Está seguro de que desea eliminar este producto?
+    Esta acción no se puede deshacer.
+</div>
+
+@* Muestra los datos del producto seleccionado para confirmar
+   que se está eliminando el registro correcto. *@
+<dl class="row">
+    <dt class="col-sm-4">Código</dt>
+    <dd class="col-sm-8">@Model.CodigoProducto</dd>
+
+    <dt class="col-sm-4">Nombre</dt>
+    <dd class="col-sm-8">@Model.NombreProducto</dd>
+
+    <dt class="col-sm-4">Categoría</dt>
+    <dd class="col-sm-8">
+        @Html.DisplayFor(model => model.CategoriaProducto)
+    </dd>
+
+    <dt class="col-sm-4">Unidad de medida</dt>
+    <dd class="col-sm-8">
+        @Html.DisplayFor(model => model.UnidadMedida)
+    </dd>
+
+    <dt class="col-sm-4">Proveedor principal</dt>
+    <dd class="col-sm-8">@ViewBag.NombreProveedor</dd>
+
+    <dt class="col-sm-4">Precio por unidad</dt>
+    <dd class="col-sm-8">@Model.PrecioUnidad.ToString("N2")</dd>
+
+    <dt class="col-sm-4">Existencia actual</dt>
+    <dd class="col-sm-8">@Model.ExistenciaActual.ToString("N2")</dd>
+
+    <dt class="col-sm-4">Existencia mínima</dt>
+    <dd class="col-sm-8">@Model.ExistenciaMinima.ToString("N2")</dd>
+</dl>
+
+@* Envía el identificador del producto al controlador
+   cuando el usuario confirma la eliminación. *@
+<form asp-controller="Productos"
+      asp-action="Eliminar"
+      method="post">
+
+    @* Protege el formulario contra solicitudes falsificadas. *@
+    @Html.AntiForgeryToken()
+
+    @* Conserva el identificador del producto que se eliminará. *@
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    @* Confirma la eliminación del producto. *@
+    <button type="submit" class="btn btn-danger">
+        Sí, eliminar producto
+    </button>
+
+    @* Regresa a la consulta sin eliminar el producto. *@
+    <a asp-controller="Productos"
+       asp-action="Consultar"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>

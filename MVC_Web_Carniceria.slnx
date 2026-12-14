@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AccesoDatosCarniceria/AccesoDatosCarniceria.csproj" Id="77340862-9017-4b55-ac74-e019d285b138" />
+  <Project Path="ModeloCarniceria/ModeloCarniceria.csproj" />
+  <Project Path="WebApiCarniceria/WebApiCarniceria.csproj" Id="cdd0cdb1-0151-42d4-80c0-b245a80e222f" />
+  <Project Path="WebApplicationCarniceria/WebApplicationCarniceria.csproj" />
+</Solution>

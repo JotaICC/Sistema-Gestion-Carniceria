@@ -1,0 +1,75 @@
+﻿
+@model ModeloCarniceria.Factura
+
+@{
+    ViewData["Title"] = "Eliminar Factura";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-danger">Eliminar factura</h2>
+
+    <div class="alert alert-warning">
+        <strong>Atención:</strong>
+        ¿Está seguro de que desea eliminar esta factura?
+        Esta operación no se puede deshacer.
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Información de la factura
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Número de factura:</strong>
+                @Model.NumeroFactura
+            </p>
+
+            <p>
+                <strong>Fecha:</strong>
+                @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
+            </p>
+
+            <p>
+                <strong>Cliente:</strong>
+                @Model.ClienteId
+            </p>
+
+            <p>
+                <strong>Empleado:</strong>
+                @Model.EmpleadoId
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                @Model.Estado
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+                ₡@Model.Total.ToString("N2")
+            </p>
+
+        </div>
+    </div>
+
+    <form asp-action="Eliminar" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Confirmar eliminación
+        </button>
+
+        <a asp-action="Consultar" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
